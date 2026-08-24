@@ -89,7 +89,7 @@ namespace GameConsoleProgram
         private static void SaveGameToFile(Game game)
         {
             // input
-            string path = @"C:\Data\games.txt";
+            string path = @"..\..\..\games.txt";
             string line = $"{game.Title.Trim()}|{game.Studio.Trim()}|{game.Genre.Trim()}|{game.ReleaseDate.ToString("yyyy-MM-dd")}";
 
             // logik
@@ -103,7 +103,7 @@ namespace GameConsoleProgram
         public static void DisplayAll()
         {
             // input
-            string path = @"C:\Data\games.txt";
+            string path = @"..\..\..\games.txt";
 
             // logik
             List<Game> games = GetGamesFromFile(path);
