@@ -1,6 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
-
-using static System.Console;
+﻿using static System.Console;
 
 namespace GameConsoleProgram
 {
@@ -27,7 +25,7 @@ namespace GameConsoleProgram
                         ReadKey();
                         break;
                     case "2":
-                        WriteLine("you choose 1");
+                        AddNewGame();
                         ReadKey();
                         break;
                     case "3":
@@ -46,12 +44,68 @@ namespace GameConsoleProgram
             Environment.Exit(0);
         }
 
+        public static void AddNewGame()
+        {
+            // Input:
+            WriteLine("Indtast oplysninger:");
+
+            // Logik
+            Write("Titel: ");
+            string title = ReadLine()!;
+
+            Write("Studio: ");
+            string studio = ReadLine()!;
+
+            Write("Genre: ");
+            string genre = ReadLine()!;
+
+            DateTime date = new();
+
+            bool dateDone = false;
+            while (!dateDone)
+            {
+                Write("Udgivelsesdato (yyyy-mm-dd): ");
+                string dateInput = ReadLine()!;
+                dateDone = DateTime.TryParse(dateInput, out date);
+                if (!dateDone)
+                {
+                    ForegroundColor = ConsoleColor.Red;
+                    WriteLine("Datoen skal skrive i formattet yyyy-mm-dd. Prøv igen.");
+                }
+            }
+
+            Game gameToAdd = new()
+            {
+                Title = title,
+                Studio = studio,
+                Genre = genre,
+                ReleaseDate = date
+            };
+
+            // Output:
+            SaveGameToFile(gameToAdd);
+        }
+
+        private static void SaveGameToFile(Game game)
+        {
+            // input
+            string path = @"C:\Data\games.txt";
+            string line = $"{game.Title.Trim()}|{game.Studio.Trim()}|{game.Genre.Trim()}|{game.ReleaseDate.ToString("yyyy-MM-dd")}";
+
+            // logik
+            using TextWriter writer = File.AppendText(path);
+            writer.WriteLine(line);
+
+            // Output
+            WriteLine("Filen blev gemt.");
+        }
+
         public static void DisplayAll()
         {
             // input
             string path = @"C:\Data\games.txt";
 
-            // logic
+            // logik
             List<Game> games = GetGamesFromFile(path);
 
             // output
@@ -66,11 +120,11 @@ namespace GameConsoleProgram
             // input
             List<Game> games = new();
 
-            // logic
+            // logik
             using TextReader reader = new StreamReader(path);   // Opsæt en reader der skal læse fra tekstfilen.
 
             string line = "";
-            while((line = reader.ReadLine()!) != null)
+            while ((line = reader.ReadLine()!) != null)
             {
                 string[] chunks = line.Split('|');
                 string title = chunks[0].Trim();
